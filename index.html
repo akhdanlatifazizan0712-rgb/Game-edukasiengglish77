@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b14">
+  <title>English Millionaire | Learn & Play</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="app">
+    <header class="site-header">
+      <a class="brand" href="#home" onclick="showHome(); return false;" aria-label="English Millionaire home">
+        <span class="brand-mark">E</span>
+        <span>ENGLISH <b>MILLIONAIRE</b></span>
+      </a>
+      <button class="small-btn" onclick="showHome()"><span class="home-icon">⌂</span> HOME</button>
+    </header>
+
+    <main>
+      <section id="home" class="screen active">
+        <div class="hero panel">
+          <div class="hero-orbit"><div class="coin">£</div></div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> THE ULTIMATE ENGLISH QUIZ <span class="eyebrow-line"></span></p>
+          <h1>ENGLISH<br><span>MILLIONAIRE</span></h1>
+          <p class="subtitle">Test your English. Challenge your mind.</p>
+          <div class="hero-actions">
+            <button class="main-btn" onclick="showLevels()">START GAME <span>↗</span></button>
+            <button class="text-btn" onclick="showGuide()">HOW TO PLAY <span>→</span></button>
+          </div>
+          <div class="hero-meta"><span><i></i> 3 DIFFICULTY LEVELS</span><span>✦ 20 QUESTIONS EACH</span><span>◷ 30 SEC / QUESTION</span></div>
+        </div>
+      </section>
+
+      <section id="levels" class="screen">
+        <div class="section-intro"><p class="eyebrow">CHOOSE YOUR CHALLENGE</p><h2>Select <span>Difficulty</span></h2><p class="section-subtitle">Choose a level and prove your English skills.</p></div>
+        <div class="level-list">
+          <button class="level-card easy" onclick="startGame('easy')"><span class="level-number">01</span><span class="level-copy"><strong>EASY</strong><small>Basic English · Vocabulary & grammar</small></span><span class="level-arrow">↗</span></button>
+          <button class="level-card medium" onclick="startGame('medium')"><span class="level-number">02</span><span class="level-copy"><strong>MEDIUM</strong><small>Intermediate English · Grammar & usage</small></span><span class="level-arrow">↗</span></button>
+          <button class="level-card hard" onclick="startGame('hard')"><span class="level-number">03</span><span class="level-copy"><strong>HARD</strong><small>Advanced English · Complex structures</small></span><span class="level-arrow">↗</span></button>
+        </div>
+        <button class="text-btn back-btn" onclick="showHome()">← BACK TO HOME</button>
+      </section>
+
+      <section id="guide" class="screen">
+        <div class="section-intro"><p class="eyebrow">GAME GUIDE</p><h2>How to <span>Play</span></h2><p class="section-subtitle">A few things to know before you begin.</p></div>
+        <div class="guide-box panel">
+          <div class="guide-row"><span>01</span><p>Setiap permainan terdiri dari <b>20 soal</b>.</p></div>
+          <div class="guide-row"><span>02</span><p>Pilih satu jawaban dari empat pilihan.</p></div>
+          <div class="guide-row"><span>03</span><p>Setiap soal memiliki batas waktu <b>30 detik</b>.</p></div>
+          <div class="guide-row"><span>04</span><p>Gunakan bantuan <b>50:50, Audience,</b> dan <b>Skip</b>.</p></div>
+          <div class="guide-row"><span>05</span><p>Hasil benar dan salah baru ditampilkan di akhir.</p></div>
+          <div class="guide-row"><span>06</span><p>Baca pembahasan untuk belajar dari jawabanmu.</p></div>
+        </div>
+        <button class="main-btn" onclick="showLevels()">UNDERSTOOD <span>↗</span></button>
+        <button class="text-btn back-btn" onclick="showHome()">← BACK TO HOME</button>
+      </section>
+
+      <section id="game" class="screen">
+        <div class="game-top"><div><p class="eyebrow" id="level-label">EASY MODE</p><h2 id="question-number">QUESTION 01/20</h2></div><div class="timer-wrap"><span>TIME LEFT</span><div class="timer" id="timer">30</div></div></div>
+        <div class="progress-meta"><span>YOUR PROGRESS</span><span id="progress-label">01 / 20</span></div>
+        <div class="progress-track"><div id="progress" class="progress"></div></div>
+        <div class="lifelines"><button onclick="useFifty()" id="fifty"><b>½</b><span>50:50</span></button><button onclick="useAudience()" id="audience"><b>▥</b><span>AUDIENCE</span></button><button onclick="useSkip()" id="skip"><b>»</b><span>SKIP</span></button></div>
+        <div class="question-box panel"><p class="eyebrow">✦ YOUR QUESTION</p><h2 id="question-text">Question appears here</h2></div>
+        <div id="answers" class="answers"></div>
+        <p id="audience-result" class="audience-result" aria-live="polite"></p>
+        <button class="quit-btn" onclick="quitGame()">EXIT GAME</button>
+      </section>
+
+      <section id="result" class="screen">
+        <div class="section-intro result-intro"><p class="eyebrow">GAME COMPLETED</p><h1 class="result-title">YOUR <span>RESULT</span></h1></div>
+        <div class="result-circle"><strong id="final-score">0%</strong><small>YOUR SCORE</small></div>
+        <h2 id="result-message" class="result-message">Well Done!</h2>
+        <div class="score-details"><div><strong id="correct-count">0</strong><small>Correct</small></div><div><strong id="wrong-count">0</strong><small>Incorrect</small></div><div><strong id="total-count">20</strong><small>Total</small></div></div>
+        <div class="review-heading"><div><p class="eyebrow">LEARN FROM YOUR GAME</p><h2>ANSWER REVIEW</h2></div><p>Check your answers and read the explanations.</p></div>
+        <div id="review" class="review"></div>
+        <button class="main-btn" onclick="showLevels()">PLAY AGAIN <span>↗</span></button>
+        <button class="text-btn" onclick="showHome()">BACK TO HOME</button>
+      </section>
+    </main>
+    <footer>ENGLISH MILLIONAIRE <span>•</span> LEARN & PLAY</footer>
+  </div>
+</body>
+</html>
